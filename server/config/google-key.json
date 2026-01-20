@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "lostlink-484912",
+  "private_key_id": "50b64f650899bfa20d72e858fc4d90e0be09047c",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDBwwijhlKU1gWa\nwZlfIW/KLQdq7S4FH5va1v8afpSpS6ZqGuXcdXrPekMWgVLtWh0/JX1sdEOOZlKb\npBmZ/I+fionIXpi74T3IKO6VmQiSMv1x+GUMDtpg4BJwu2IbJKmOq8qc6x+MnI+h\nukqcZR4wUo+9C9HGoxoV34BtbMEwVxuOOrNxaJxhlSdfwoDFmarnTeDDkegYSjkH\nmqRH7ThfFraDRgWOHcmKCBUsPLBzp8Yg0bmRFb4jQr2HEu4d5+4FQnBnma2AWZma\nn5oo93YDgFDpbZswIYGntI0RyreYrmG426/1DwGBS3DiCBEa/QrHwLCqq/l0N36g\nh9q/JrslAgMBAAECggEAD9vatSelUrFBvCzkVLjz4WRWGxZWkezIYNz//DcoC8M5\nV63j6mtjJeAn5YuoMe0SP7zdyyao8NrHIB4KSmQ1jSVVqaS0c4w39k4DWRMxdGXg\nAJgIDTiZ/xvX5oovuXECv76n0rgb2PJnfyE0QiC0m9fmE98HyG5JEEk+xbYFCeOy\nz+Z5TmuW8aOzZrpA7p42+n8N2Ek73V3LLTKXXtjF0p7UKzLpzEZy2wYVLuntjevF\nv8ZpYBk+cQXrChHn81WO1mBOTvCYYBt6ZYTsBX6UgT1D2MybWOKgVQEqvrQp8eQD\nKfV9a3lVrnuN5MrhribYJOSLGEA8d822aiWBP2MwcQKBgQDlwzXJopFAC4RDWPZt\nO9YKweVWHiPZNL5W6OhoWKN9MkiIjDMU90wutIydCp1S+A3QLWq5pv9akgEjfyr6\nOzyNoketlQdfvd1xF6cfcQHd0KdBcGQEHzvowQGmM6MzDDqSmLj+j/UNaj8PpNAi\n683WW+NnxnXJ+o/BoCzXqNI3/wKBgQDX42SwTb+fqoJtjR0I/zW1fkWXFhszCUQT\n/llv+3+5fGFsSx1kUI4RH4HzNzyldc+euuM439g5dfCn96JeKKiZqRThyONHbSid\nS9UWwuhTrF5CJ4AiKZ624/RkrbeeOO9Fxc65v6YFR6tiLVYqdcsP+LetdYUvSExh\nkN9WFk8s2wKBgQChxvabd+TwBGvng79XoHcQcgAJyAUTzihrR2lE94x9/abGxni9\nPXcdt7D+blfh8JjBSQlJmUVZP06f8M2RDZ6QV4BCv5lGl4hRNgdNgyN+TIlH8Vvq\n7xcexq9jmB5ENksTp4cybqhr/rBSUoje3cu8ME0JZ9rOEaeg/Sg13T/PfwKBgA8Y\n2Ma3eSoKO3q7vocNicz6WpV5N0e3YypexBRfqwvmlc2D5zdHptets2G1wCj19yHr\ngc5NYQqLo9urJpCdGUU9nLc5XCN3j7qIPguMb8DCMglAR+absHyrrkCIIWoQIzNm\n5ND6hPqji2mfMAJiIGQqiXW43Sp0TNsZzXRwtPK3AoGBALe9PNxo5wUAh8OK7Isk\nHulIrgG+xL8RnLUknlGJfq8taxDBND6CSV3h/ztP73wKBmCeombaxzNU7fHoi7xX\nKnVLa6C/Ig95vzuKbA2zEnRpXlyWAgYkiI6DeKVtjGepp6tvG/HKFjRT5IPkbsuE\nkFPXRgFglctpQBI34CsVi4lH\n-----END PRIVATE KEY-----\n",
+  "client_email": "lostlink-vision@lostlink-484912.iam.gserviceaccount.com",
+  "client_id": "108899381220366005252",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/lostlink-vision%40lostlink-484912.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

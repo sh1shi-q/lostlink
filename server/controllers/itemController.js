@@ -1,6 +1,6 @@
 const Item = require('../models/Item');
 const { uploadImage, deleteImage } = require('../services/cloudinary');
-const { analyzeImage } = require('../services/clarifai');
+const { analyzeImage } = require('../services/googleVision');
 const { processFoundItem } = require('../services/matching');
 
 // @desc    Create new item (lost or found)
@@ -9,8 +9,9 @@ const { processFoundItem } = require('../services/matching');
 exports.createItem = async (req, res) => {
   try {
     const { title, description, category, type, location, tags } = req.body;
+    
     // Validate required fields
-    if (!title || ! description || !category || !type || !location) {
+    if (!title || !description || ! category || !type || !location) {
       return res.status(400).json({
         success: false,
         message: 'Please provide all required fields'
@@ -26,30 +27,41 @@ exports.createItem = async (req, res) => {
     }
 
     // Upload image to Cloudinary
-    console.log('Uploading image to Cloudinary...');
+    console.log('📤 Uploading image to Cloudinary...');
     const imageData = await uploadImage(req.file. buffer, 'lostlink-items');
-    console.log('Image uploaded to Cloudinary');
+    console.log('✅ Image uploaded to Cloudinary');
 
-    // Analyze image with Clarifai to get tags
-    // console.log('🤖 Analyzing image with Clarifai...');
-    // let imageTags = [];
-    // try {
-    //   imageTags = await analyzeImage(imageData.url);
-    //   console.log(`Image analyzed:  ${imageTags.join(', ')}`);
-    // } catch (error) {
-    //   console.error('Clarifai analysis failed, continuing without tags:', error. message);
-    //   // Continue without tags - not critical
-    // }
-
-    // Manual tags (user provides them)
+    // Analyze image with Google Vision API
+    console.log('🤖 Analyzing image.. .');
     let imageTags = [];
-    if (tags && typeof tags === 'string') {
-    imageTags = tags.split(',').map(tag => tag.toLowerCase().trim());
-    console.log(`Manual tags: ${imageTags.join(', ')}`);
+    
+    try {
+      // Try Google Vision first
+      const aiTags = await analyzeImage(imageData.url);
+      if (aiTags && aiTags.length > 0) {
+        imageTags = aiTags;
+        console.log(`✅ Using AI-detected tags: ${imageTags.join(', ')}`);
+      }
+    } catch (error) {
+      console.error('⚠️  Google Vision analysis failed:', error.message);
+    }
+
+    // Fallback to manual tags if AI didn't work
+    if (imageTags.length === 0 && tags) {
+      imageTags = tags.split(',').map(tag => tag.toLowerCase().trim());
+      console.log(`📝 Using manual tags: ${imageTags.join(', ')}`);
+    }
+
+    // If still no tags, generate from title and description
+    if (imageTags.length === 0) {
+      const titleWords = title.toLowerCase().split(/\s+/).slice(0, 3);
+      const descWords = description.toLowerCase().split(/\s+/).slice(0, 2);
+      imageTags = [... titleWords, ...descWords]. filter(tag => tag.length > 2);
+      console.log(`🔍 Generated tags from title/description: ${imageTags.join(', ')}`);
     }
 
     // Create item
-    const item = await Item. create({
+    const item = await Item.create({
       title,
       description,
       category,
@@ -66,7 +78,7 @@ exports.createItem = async (req, res) => {
 
     // If this is a found item, trigger matching
     if (type === 'found') {
-      console.log('This is a found item, searching for matches...');
+      console.log('🔍 This is a found item, searching for matches...');
       // Run matching in background (don't wait)
       processFoundItem(item).catch(err => {
         console.error('Matching error:', err);
@@ -106,8 +118,8 @@ exports.getItems = async (req, res) => {
     // Search in title and description
     if (search) {
       query.$or = [
-        { title: { $regex:  search, $options: 'i' } },
-        { description:  { $regex: search, $options: 'i' } }
+        { title:  { $regex: search, $options: 'i' } },
+        { description: { $regex:  search, $options: 'i' } }
       ];
     }
 
@@ -126,7 +138,7 @@ exports.getItems = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Server error while fetching items',
-      error: error.message
+      error:  error.message
     });
   }
 };
@@ -136,7 +148,7 @@ exports.getItems = async (req, res) => {
 // @access  Public
 exports.getItem = async (req, res) => {
   try {
-    const item = await Item. findById(req.params.id)
+    const item = await Item.findById(req.params.id)
       .populate('user', 'name email phone');
 
     if (!item) {
@@ -200,7 +212,7 @@ exports.updateItem = async (req, res) => {
     }
 
     // Check ownership
-    if (item.user. toString() !== req.user._id. toString() && req.user.role !== 'admin') {
+    if (item.user. toString() !== req.user._id.toString() && req.user. role !== 'admin') {
       return res.status(403).json({
         success: false,
         message: 'Not authorized to update this item'
@@ -228,8 +240,8 @@ exports.updateItem = async (req, res) => {
     console.error('Update item error:', error);
     res.status(500).json({
       success: false,
-      message:  'Server error while updating item',
-      error: error.message
+      message: 'Server error while updating item',
+      error: error. message
     });
   }
 };
@@ -249,7 +261,7 @@ exports.deleteItem = async (req, res) => {
     }
 
     // Check ownership
-    if (item.user. toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+    if (item. user.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,
         message: 'Not authorized to delete this item'
